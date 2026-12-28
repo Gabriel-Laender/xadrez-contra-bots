@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xadrez contra os bots</title>
+<meta name="claude:search" content="Jogo de xadrez para jogar contra bots com níveis de dificuldade, estilos e habilidades diferentes, além de um bot ajustável e um modo para duas pessoas no mesmo celular ou cada uma no seu, pela internet. Tem dicas, desfazer lance, planilha de anotação e placar contra cada adversário. Chess game versus computer bots, in Portuguese.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Xadrez contra os bots</h1>
+  <p id="sub">Escolha um adversário e faça seu lance.</p>
+  <div class="modo" role="group" aria-label="Modo de jogo">
+    <button type="button" id="m-bot" aria-pressed="true">Contra bot</button>
+    <button type="button" id="m-local" aria-pressed="false">2 jogadores</button>
+    <button type="button" id="m-online" aria-pressed="false">Online</button>
+  </div>
+</header>
+<main>
+  <section class="rivais" aria-labelledby="h-rivais">
+    <h2 id="h-rivais">Adversários</h2>
+    <div id="lista" class="lista"></div>
+    <div id="custom" class="custom" hidden>
+      <label for="c-forca">Força <output id="o-forca"></output></label><input type="range" id="c-forca" min="1" max="10" value="5">
+      <label for="c-ataque">Agressividade <output id="o-ataque"></output></label><input type="range" id="c-ataque" min="0" max="10" value="5">
+      <label for="c-erro">Distração (erros) <output id="o-erro"></output></label><input type="range" id="c-erro" min="0" max="10" value="3">
+    </div>
+    <div id="ficha" class="ficha"></div>
+  </section>
+
+  <section class="mesa" aria-label="Tabuleiro">
+    <div class="jogador" id="j-cima"></div>
+    <div class="moldura">
+      <div id="tabuleiro" role="grid" aria-label="Tabuleiro de xadrez"></div>
+      <div id="promo" class="overlay" hidden></div>
+      <div id="fim" class="overlay" hidden></div>
+    </div>
+    <div class="jogador" id="j-baixo"></div>
+    <p id="estado" role="status" aria-live="polite"></p>
+  </section>
+
+  <aside class="painel">
+    <div id="f-online" class="online" hidden>
+      <div id="sem-sala">
+        <button type="button" id="b-criar" class="principal">Criar sala</button>
+        <label for="codigo">Ou digite o código que recebeu</label>
+        <div class="linha"><input id="codigo" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC23"><button type="button" id="b-entrar">Entrar</button></div>
+      </div>
+      <div id="com-sala" hidden>
+        <p>Sala <strong id="codigo-sala"></strong></p>
+        <button type="button" id="b-convite" class="principal">Enviar convite</button>
+        <button type="button" id="b-revanche" class="principal" hidden>Revanche</button>
+        <button type="button" id="b-sair">Sair da sala</button>
+      </div>
+      <p id="rede" role="status"></p>
+    </div>
+    <fieldset class="cores" id="f-local" hidden>
+      <legend>Como estão jogando</legend>
+      <label><input type="radio" name="tela" id="tela-mesa" value="mesa" checked> Frente a frente</label>
+      <label><input type="radio" name="tela" id="tela-girar" value="girar"> Passando o celular</label>
+    </fieldset>
+    <fieldset class="cores" id="f-cor">
+      <legend>Jogar com</legend>
+      <label><input type="radio" name="cor" id="cor-w" value="w" checked> Brancas</label>
+      <label><input type="radio" name="cor" id="cor-b" value="b"> Pretas</label>
+      <label><input type="radio" name="cor" id="cor-r" value="r"> Sorteio</label>
+    </fieldset>
+    <button id="b-novo" class="principal">Nova partida</button>
+    <div class="botoes">
+      <button id="b-desfazer">Desfazer</button>
+      <button id="b-dica">Dica</button>
+      <button id="b-virar">Virar tabuleiro</button>
+      <button id="b-som" aria-pressed="true">Som ligado</button>
+      <button id="b-desistir">Desistir</button>
+      <button id="b-empate" hidden>Empate</button>
+      <button id="b-copiar">Copiar PGN</button>
+    </div>
+    <h2>Planilha</h2>
+    <div class="planilha"><ol id="lances"></ol></div>
+  </aside>
+</main>
+<script src="engine.js"></script>
+<script src="peerjs.min.js"></script>
+<script src="online.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
