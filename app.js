@@ -297,6 +297,8 @@ function desenharEstado() {
   else if (buscandoDica) t = 'Procurando uma boa ideia...';
   else if (g.turn === S.humano) t = (g.inCheck() ? 'Xeque! ' : '') + `Sua vez, com as ${S.humano > 0 ? 'brancas' : 'pretas'}.` + (dica !== null ? ` Dica: ${g.san(dica)}.` : '');
   else t = botAtual().nome + ' está pensando...';
+  const oferta = online() && Online.oferta();
+  if (oferta) t += ` O adversário pediu ${oferta}.`;
   $('estado').textContent = t;
   $('b-dica').disabled = !podeMexer() || buscandoDica;
   $('b-desfazer').disabled = !S.moves.some((_, i) => local2() || (i % 2 === 0) === (S.humano > 0));
@@ -362,6 +364,22 @@ function desenhar() {
   $('cor-' + S.cor).checked = true;
   if (foco) { const c = casas.find(c => +c.dataset.s === focoSq); if (c) c.focus(); }
 }
+
+/* ---------- tela cheia ---------- */
+// a classe faz o trabalho (o iPhone não tem tela cheia do navegador); onde houver, esconde também as barras
+function telaCheia(on) {
+  document.body.classList.toggle('cheia', on);
+  $('b-cheia').textContent = on ? 'Sair da tela cheia' : 'Tela cheia';
+  $('b-cheia').setAttribute('aria-pressed', on);
+  const d = document, el = d.documentElement;
+  try {
+    const p = on ? el.requestFullscreen && el.requestFullscreen() : d.fullscreenElement && d.exitFullscreen();
+    if (p) p.catch(() => {});
+  } catch (e) {}
+}
+$('b-cheia').onclick = () => telaCheia(!document.body.classList.contains('cheia'));
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) telaCheia(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('cheia')) telaCheia(false); });
 
 /* ---------- botões ---------- */
 $('b-novo').onclick = novaPartida;

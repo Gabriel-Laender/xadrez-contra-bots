@@ -179,6 +179,7 @@ const Online = (() => {
   }
   return {
     iniciar, desenharPainel, pedir, abrir, fechar, ligado,
+    oferta: () => dele,
     aposLance(u, meu) { minha = dele = null; if (dono()) sincronizar(); else if (meu) enviar({ t: 'lance', u, n: S.moves.length - 1 }); },
     desistir() { if (dono()) { terminar(S.humano > 0 ? 'pretas' : 'brancas', 'desistencia'); sincronizar(); } else enviar({ t: 'desistir' }); }
   };

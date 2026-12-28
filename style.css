@@ -61,7 +61,25 @@ input[type=range],input[type=radio]{accent-color:var(--feltro)}
 .caixa .pecas{display:flex;gap:6px;justify-content:center}
 .caixa .pecas button{width:60px;height:60px;padding:4px}
 .caixa .pecas svg{width:100%;height:100%}
-#estado{margin:4px 0 0;min-height:22px;font-weight:600}
+#estado{margin:0;min-height:22px;font-weight:600}
+.rodape{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:4px}
+#b-cheia{flex:none}
+/* tela cheia: só o tabuleiro, os jogadores e o rodapé */
+body.cheia{overflow:hidden}
+.cheia header,.cheia .rivais,.cheia .painel{display:none}
+.cheia .mesa{position:fixed;inset:0;z-index:10;max-width:none;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:auto;
+  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.cheia .mesa>*{width:min(100vw - 16px,100vh - 200px);flex:none}
+@supports (height:100dvh){.cheia .mesa>*{width:min(100vw - 16px,100dvh - 200px)}}
+/* celular deitado: jogadores e botão ao lado do tabuleiro */
+@media (orientation:landscape) and (max-height:600px){
+  .cheia .mesa{display:grid;grid-template-columns:auto minmax(170px,240px);grid-template-rows:auto auto 1fr;gap:0 14px;justify-content:center;align-content:center}
+  .cheia .mesa>*{width:auto;min-width:0}
+  .cheia .moldura{grid-column:1;grid-row:1/4;width:calc(100vh - 16px)}
+  @supports (height:100dvh){.cheia .moldura{width:calc(100dvh - 16px)}}
+  .cheia #j-cima{grid-area:1/2}.cheia #j-baixo{grid-area:2/2}
+  .cheia .rodape{grid-area:3/2;flex-direction:column;justify-content:flex-end;align-items:stretch}
+}
 .cores{border:0;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px}
 .cores legend{font-weight:700;padding:0}
 .principal{width:100%;background:var(--tinta);color:var(--papel);border-color:var(--tinta);padding:11px}
